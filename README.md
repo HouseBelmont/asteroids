@@ -34,7 +34,7 @@ In this game, you control a spaceship navigating through a field of asteroids. U
 
 | Key | Action |
 |---|---|
-| Arrow keys / WASD | Move ship |
+| WASD | Move ship |
 | Space | Shoot |
 
 ## Future Improvements
