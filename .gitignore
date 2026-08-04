@@ -11,6 +11,8 @@ wheels/
 
 # Logging file
 game_state.jsonl
+game_events.jsonl
+
 
 # Personal text editor
 .zed/
