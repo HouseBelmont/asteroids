@@ -22,5 +22,24 @@ In this game, you control a spaceship navigating through a field of asteroids. U
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git
-   cd YOUR_REPO_NAME
+   git clone https://github.com/HouseBelmont/asteroids.git
+   cd asteroids
+
+2. **Install dependencies:**
+   ```bash
+   pip install pygame
+   ```
+
+## Controls
+
+| Key | Action |
+|---|---|
+| Arrow keys / WASD | Move ship |
+| Space | Shoot |
+| Esc | Quit |
+
+## Future Improvements
+
+- Add a scoring and high-score system
+- Implement player lives and respawning
+- Add sound effects and a background soundtrack
