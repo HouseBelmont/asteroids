@@ -1,7 +1,7 @@
 import pygame
 import sys
 
-from constants import SCREEN_HEIGHT, SCREEN_WIDTH
+from constants import SCORE_COLOR, SCORE_FONT_SIZE, SCORE_POSITION, SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state, log_event
 from player import Player
 from shot import Shot
@@ -17,6 +17,7 @@ def main() -> None:
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt: float = 0.0
+    score: int = 0
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
@@ -30,6 +31,8 @@ def main() -> None:
     player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2, radius = 3.0)
     random_asteroids = AsteroidField()
 
+    font = pygame.font.Font(None, SCORE_FONT_SIZE)
+
     while True:
         log_state()
         for event in pygame.event.get():
@@ -42,15 +45,21 @@ def main() -> None:
             if player.collides_with(asteroid) == True:
                 log_event("player_hit")
                 print("Game over!")
+                print(f"Your score was: {score}")
                 sys.exit()
             for shot in shots:
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()
                     asteroid.split()
+                    score += 1
 
         for art in drawable:
             art.draw(screen)
+
+        score_text = font.render(f"Score: {score}", True, SCORE_COLOR)
+        screen.blit(score_text, SCORE_POSITION)
+
 
         pygame.display.flip()
         dt = clock.tick(60) / 1000
